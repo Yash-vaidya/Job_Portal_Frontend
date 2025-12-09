@@ -1,0 +1,33 @@
+import React, { useEffect } from "react";
+import Navbar from "./Navbar";
+import HeroSection from "../components/HeroSection";
+import CategoryCarousel from "../components/CategoryCarousel";
+import LatestJobs from "../components/LatestJobs";
+import Footer from "../components/Footer";
+import useGetAllJobs from "@/hooks/useGetAlljobs";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+
+const Home = () => {
+  useGetAllJobs();
+  const { user } = useSelector((store) => store.auth);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user?.role === "recruiter") {
+      navigate("/admin/companies");
+    }
+  }, []);
+
+  return (
+    <div>
+      <Navbar />
+      <HeroSection />
+      <CategoryCarousel />
+      <LatestJobs />
+      <Footer />
+    </div>
+  );
+};
+
+export default Home;
